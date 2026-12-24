@@ -8,8 +8,8 @@ Storage of America's own website: Next.js on Vercel, built in-house with Claude.
 - `data/url-inventory.json`: every live URL on the old site, used to check nothing gets dropped.
 - `app/`: pages. `components/`: shared pieces. `lib/`: data helpers, company rules, and (for now) sample unit data.
 
-## Two looks
-Both designs run on the same code. `NEXT_PUBLIC_DEFAULT_THEME` (`a` or `b`) sets the default. On previews, the "Look A | B" switch in the bottom-left corner flips between them, and `?theme=b` in a link opens that look.
+## Design
+Design B (bold red, white and blue), chosen by leadership on Dec 24, 2026. Brand colors and fonts are the tokens at the top of `app/globals.css`.
 
 ## Safety
 - Previews require a Vercel login for the SoA team and send `noindex`, so search engines never see them.
@@ -17,5 +17,5 @@ Both designs run on the same code. `NEXT_PUBLIC_DEFAULT_THEME` (`a` or `b`) sets
 - Secrets (SiteLink credentials) live in Vercel environment variables only. Never commit them. See `.env.example` for the names.
 
 ## Status
-- Done: home page, all 29 facility pages, both looks, phone layouts, old-URL redirects, sitemap, robots.
+- Done: home page, all 29 facility pages, phone layouts, old-URL redirects, sitemap, robots.
 - Next: live SiteLink units and rates, reserve and move-in checkout, content pages, blog, state and city pages, Uniti chat, analytics.
