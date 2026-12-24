@@ -8,16 +8,16 @@ export const PROTECTION = [
 export const DISCOUNT_GROUPS = ['Military', 'Law enforcement', 'Firefighters', 'Teachers and students', 'Ages 62+'];
 export const STEPS = [
   { t: 'Choose your unit', d: 'Live sizes and promo rates for every location.' },
-  { t: 'Add your details', d: "Your contact info and a driver's license or state ID." },
+  { t: 'Add your details', d: "Your contact info and a photo ID: driver's license, passport or state ID." },
   { t: 'Pick your protection', d: 'Our Tenant Protection Plan, or proof of your own insurance.' },
   { t: 'Pay, sign and move in', d: 'Card or bank account, e-signed lease, then your gate code.' },
 ];
 export const COMPANY_FAQS = [
   { q: 'Can I reserve a unit without paying?', a: 'Yes. Reserve free and hold a unit for up to 30 days. Nothing is due until you move in.' },
-  { q: 'What do I need to rent?', a: "A driver's license or state ID, a card or bank account, and protection for your belongings." },
+  { q: 'What do I need to rent?', a: "A government photo ID (driver's license, passport or state ID), a card or bank account, and protection for your belongings." },
   { q: 'Is protection required?', a: 'Yes. Choose our Tenant Protection Plan ($10, $15 or $20 a month for $2,000, $3,500 or $5,000 of coverage) or show proof of your own insurance.' },
   { q: 'Is there a long-term contract?', a: 'No. Every rental is month to month. Give us 3 days notice before you move out.' },
   { q: 'When can I get to my unit?', a: 'Gate access is 6 AM to 9 PM every day.' },
   { q: 'How do I get a discount?', a: 'Pick your group at checkout and upload proof of eligibility. Discounts are 10% off.' },
-  { q: 'What can’t I store?', a: 'Nothing flammable, hazardous, perishable or living. The full list is in your lease.' },
+  { q: 'What can’t I store?', a: 'No liquids, flammables, toxic materials, explosives, perishable food, weapons or illegal items. Living in a unit isn’t allowed.' },
 ];
