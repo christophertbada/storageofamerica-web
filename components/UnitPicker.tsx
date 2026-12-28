@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import type { Unit } from '../lib/units';
 import { DISCOUNT_GROUPS, PROTECTION, PROTECTION_GRACE_DAYS } from '../lib/content';
 import { fitsFor } from '../lib/sizes';
+import UnitArt from './UnitArt';
 
 type Plan = (typeof PROTECTION)[number]['id'] | 'own' | 'later';
 const SIZES = [
@@ -50,7 +51,7 @@ export default function UnitPicker({ units, name, slug }: { units: Unit[]; name:
         <ul className="unit-list">
           {list.map((u) => (
             <li key={u.id} className={'unit-row' + (u.id === sel ? ' on' : '')}>
-              <div className="unit-size">{u.size}</div>
+              <div className="unit-size"><UnitArt w={u.w} l={u.l} label={false} className="unit-thumb" /><span>{u.size}</span></div>
               <div className="unit-info"><b>{u.type}</b><span className="muted">{u.floor} · Fits {fitsFor(u.w, u.l).toLowerCase()}</span>{u.left <= 2 && <span className="left">Only {u.left} left</span>}</div>
               <div className="unit-price"><small>Promo rate <s>${u.standard}</s></small><b>${u.promo}/mo</b></div>
               <button className="btn btn-primary" onClick={() => { setSel(u.id); if (window.innerWidth < 900) document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' }); }}>{u.id === sel ? 'Selected' : 'Select'}</button>
@@ -62,6 +63,7 @@ export default function UnitPicker({ units, name, slug }: { units: Unit[]; name:
         <h3>Your unit at {name}</h3>
         {unit ? (
           <>
+            <UnitArt w={unit.w} l={unit.l} className="checkout-art" />
             <p className="checkout-unit"><b>{unit.size} {unit.type}</b> · ${unit.promo}/mo promo rate</p>
             <div className="seg" role="group" aria-label="Reserve or rent">
               <button aria-pressed={mode === 'reserve'} onClick={() => setMode('reserve')}>Reserve free</button>
