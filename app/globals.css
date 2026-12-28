@@ -111,7 +111,7 @@ h3 { font-size: 1.45rem; }
 .sample-note { background: #fff7e0; border: 1px solid #f1d58a; border-radius: 8px; padding: 8px 12px; font-size: 14px; }
 .units-layout { display: grid; grid-template-columns: 1fr 380px; gap: 32px; align-items: start; margin-top: 20px; }
 .unit-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.unit-row { display: grid; grid-template-columns: 110px 1fr auto auto; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: #fff; }
+.unit-row { display: grid; grid-template-columns: 116px 1fr auto auto; gap: 16px; align-items: center; border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; background: #fff; }
 .unit-row.on { border-color: var(--red); box-shadow: 0 0 0 1px var(--red); }
 .unit-size { font-family: var(--head-font); font-weight: 800; font-size: 26px; color: var(--navy-deep); }
 .unit-info { display: grid; font-size: 14.5px; }
@@ -230,13 +230,13 @@ h2 a { color: inherit; text-decoration: none; }
 /* Unit illustrations */
 .unit-art { display: block; }
 .unit-art svg { width: 100%; height: auto; display: block; }
-.size-card .unit-art { height: 130px; margin-bottom: 8px; }
-.size-card .unit-art svg { height: 100%; width: auto; margin: 0 auto; }
-.size-guide.compact .size-card .unit-art { height: 96px; }
+.size-card .unit-art { height: 150px; margin: -16px -16px 10px; padding: 14px; background: linear-gradient(180deg,#eef1f6,#e3e8ef); border-radius: var(--radius) var(--radius) 0 0; }
+.size-card .unit-art svg, .checkout-art svg, .unit-thumb svg { height: 100%; width: 100%; }
+.size-guide.compact .size-card .unit-art { height: 120px; }
 .unit-size { display: grid; justify-items: center; gap: 2px; }
-.unit-thumb { width: 92px; height: 64px; }
+.unit-thumb { width: 104px; height: 84px; background: #eef1f6; border-radius: 8px; padding: 6px; }
 .unit-thumb svg { height: 100%; width: 100%; }
-.checkout-art { height: 150px; margin: 4px 0 8px; }
+.checkout-art { height: 170px; margin: 4px 0 10px; padding: 12px; background: linear-gradient(180deg,#eef1f6,#e3e8ef); border-radius: 10px; }
 .checkout-art svg { height: 100%; width: auto; margin: 0 auto; }
 
 /* Floating */
