@@ -1,6 +1,19 @@
 import type { MetadataRoute } from 'next';
-import { facilities } from '../lib/facilities';
+import { facilities, multiCities, STATES, stateSlug } from '../lib/facilities';
+import { contentPages } from '../lib/content-pages';
+import { getPosts, pageCount } from '../lib/blog';
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = 'https://storageofamerica.com';
-  return [{ url: `${base}/` }, ...facilities.map((f) => ({ url: `${base}/${f.slug}/` }))];
+  const b = 'https://storageofamerica.com';
+  return [
+    { url: `${b}/` },
+    { url: `${b}/self-storage-locations/` },
+    ...Object.keys(STATES).map((c) => ({ url: `${b}/self-storage-locations/${stateSlug(c)}/` })),
+    ...multiCities().map((c) => ({ url: `${b}/self-storage-locations/${stateSlug(c.state)}/${c.slug}/` })),
+    ...facilities.map((f) => ({ url: `${b}/${f.slug}/` })),
+    ...Object.values(contentPages).map((c) => ({ url: `${b}${c.path}` })),
+    { url: `${b}/blog/` },
+    ...Array.from({ length: pageCount() - 1 }, (_, i) => ({ url: `${b}/blog/page/${i + 2}/` })),
+    ...getPosts().map((p) => ({ url: `${b}/blog/${p.slug}/`, lastModified: p.modified || p.published })),
+  ];
 }

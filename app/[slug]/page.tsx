@@ -3,17 +3,26 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Faq from '../../components/Faq';
 import UnitPicker from '../../components/UnitPicker';
-import { facilities, FEATURE_LABEL, getFacility, STATES, telHref } from '../../lib/facilities';
+import { facilities, FEATURE_LABEL, facilityPhotos, getFacility, multiCities, slugify, STATES, stateSlug, telHref } from '../../lib/facilities';
+import { contentPages, getContentPage } from '../../lib/content-pages';
+import Blocks from '../../components/Blocks';
+import PageHero from '../../components/PageHero';
+import CtaBand from '../../components/CtaBand';
+import { COMPANY } from '../../lib/facilities';
 import { GATE_HOURS } from '../../lib/content';
 import { sampleUnits } from '../../lib/units';
 
 export const dynamicParams = false;
-export const generateStaticParams = () => facilities.map((f) => ({ slug: f.slug }));
+// One top-level route serves both facility pages and the carried-over content pages (About, FAQs, etc.).
+export const generateStaticParams = () => [...facilities.map((f) => ({ slug: f.slug })), ...Object.keys(contentPages).map((slug) => ({ slug }))];
 
 type P = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: P): Promise<Metadata> {
-  const f = getFacility((await params).slug);
+  const slug = (await params).slug;
+  const c = getContentPage(slug);
+  if (c) return { title: c.title, description: c.description || undefined, alternates: { canonical: c.path } };
+  const f = getFacility(slug);
   if (!f) return {};
   // Title, description and canonical carried over word for word from the current site.
   return { title: f.title, description: f.description, alternates: { canonical: `/${f.slug}/` } };
@@ -24,9 +33,14 @@ const AMENITIES: Record<string, string> = {
   parking: 'Vehicle, boat and RV parking', office: 'Office space',
 };
 
-export default async function FacilityPage({ params }: P) {
-  const f = getFacility((await params).slug);
+export default async function Page({ params }: P) {
+  const slug = (await params).slug;
+  const c = getContentPage(slug);
+  if (c) return <ContentPageView slug={slug} />;
+  const f = getFacility(slug);
   if (!f) notFound();
+  const photos = facilityPhotos(f.slug);
+  const city = multiCities().find((m) => m.state === f.state && m.city === f.city);
   const mapQ = encodeURIComponent(`Storage of America ${f.street}, ${f.city}, ${f.state} ${f.zip}`);
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'SelfStorage', name: `Storage of America – ${f.name}`, telephone: f.phone,
@@ -37,10 +51,10 @@ export default async function FacilityPage({ params }: P) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="fac-hero">
-        <img src="/images/building-flag.jpg" alt={`Storage of America ${f.name}`} />
+        <img src={photos[0] || '/images/building-flag.jpg'} alt={`Storage of America ${f.name}, ${f.city}`} />
         <div className="fac-band">
           <div className="wrap">
-            <nav className="crumbs" aria-label="Breadcrumb"><Link href="/#locations">Locations</Link> › {STATES[f.state]} › {f.city}</nav>
+            <nav className="crumbs" aria-label="Breadcrumb"><Link href="/self-storage-locations/">Locations</Link> › <Link href={`/self-storage-locations/${stateSlug(f.state)}/`}>{STATES[f.state]}</Link> › {city ? <Link href={`/self-storage-locations/${stateSlug(f.state)}/${city.slug}/`}>{f.city}</Link> : f.city}</nav>
             <h1>{f.h1}</h1>
             <p className="fac-sub">{f.name} · {f.street}, {f.city}, {f.state} {f.zip}</p>
             <div className="fac-meta">
@@ -60,6 +74,15 @@ export default async function FacilityPage({ params }: P) {
           <UnitPicker units={sampleUnits(f.features)} name={f.name} />
         </div>
       </section>
+
+      {photos.length > 1 && (
+        <section className="section section-tight">
+          <div className="wrap">
+            <h2>Photos of {f.name}</h2>
+            <div className="gallery">{photos.slice(1).map((src, i) => <img key={src} src={src} alt={`Storage of America ${f.name}, photo ${i + 2}`} loading="lazy" />)}</div>
+          </div>
+        </section>
+      )}
 
       <section className="section section-alt">
         <div className="wrap">
@@ -88,6 +111,28 @@ export default async function FacilityPage({ params }: P) {
           <div className="wrap narrow"><h2>Frequently asked questions</h2><Faq items={f.faqs} /></div>
         </section>
       )}
+    </>
+  );
+}
+
+function ContentPageView({ slug }: { slug: string }) {
+  const c = getContentPage(slug)!;
+  return (
+    <>
+      <PageHero h1={c.h1 || c.title.split('|')[0].trim()} />
+      <section className="section">
+        <div className="wrap narrow prose">
+          <Blocks blocks={c.blocks} />
+          {slug === 'contact-us' && (
+            <div className="contact-grid">
+              <div className="option"><h3>Call or text</h3><p><a href={telHref(COMPANY.phone)}>{COMPANY.phone}</a></p><p className="muted">Help 24/7 by chat, call or text.</p></div>
+              <div className="option"><h3>Email</h3><p><a href="mailto:info@storageofamerica.com">info@storageofamerica.com</a></p></div>
+              <div className="option"><h3>Locations</h3><p>Each location’s address and phone number is on its page.</p><p><Link href="/self-storage-locations/">See all {facilities.length} locations</Link></p></div>
+            </div>
+          )}
+        </div>
+      </section>
+      <CtaBand />
     </>
   );
 }

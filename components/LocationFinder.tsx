@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import type { Facility, Feature } from '../lib/facilities';
-import { FEATURE_LABEL, STATES, telHref } from '../lib/facilities';
+import { FEATURE_LABEL, facilityPhotos, STATES, telHref } from '../lib/facilities';
 
 const FILTERS: Feature[] = ['climate', 'driveup', 'parking', 'smart', 'office'];
 
@@ -39,13 +39,16 @@ export default function LocationFinder({ facilities }: { facilities: Facility[] 
       )}
       <div className="card-grid">
         {list.map((f) => (
-          <article key={f.slug} className="loc-card">
+          <article key={f.slug} className="loc-card loc-card-photo">
+            {facilityPhotos(f.slug)[0] && <img src={facilityPhotos(f.slug)[0]} alt={`Storage of America ${f.name}`} loading="lazy" />}
+            <div className="loc-body">
             <h3><Link href={`/${f.slug}/`}>{f.name}</Link></h3>
             <p className="muted">{f.street}, {f.city}, {f.state} {f.zip}<br /><a href={telHref(f.phone)}>{f.phone}</a></p>
             <div className="tags">{f.features.map((x) => <span key={x} className="tag">{FEATURE_LABEL[x]}</span>)}</div>
             <div className="loc-foot">
               <span className="muted">Units from <b className="price">$[XX]</b>/mo</span>
               <Link href={`/${f.slug}/`} className="btn btn-primary btn-block">See units and promo rates</Link>
+            </div>
             </div>
           </article>
         ))}

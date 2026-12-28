@@ -138,5 +138,96 @@
  {
   "source": "/self-storage-locations/ohio/trotwood/2800-shiloh-springs-rd-45426-2",
   "destination": "/2800-shiloh-springs-rd-45426-2/"
+ },
+ {
+  "source": "/illinois",
+  "destination": "/self-storage-locations/illinois/"
+ },
+ {
+  "source": "/blog/state/illinois",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/indiana",
+  "destination": "/self-storage-locations/indiana/"
+ },
+ {
+  "source": "/blog/state/indiana",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/michigan",
+  "destination": "/self-storage-locations/michigan/"
+ },
+ {
+  "source": "/blog/state/michigan",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/missouri",
+  "destination": "/self-storage-locations/missouri/"
+ },
+ {
+  "source": "/blog/state/missouri",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/ohio",
+  "destination": "/self-storage-locations/ohio/"
+ },
+ {
+  "source": "/blog/state/ohio",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/blog/category/blog",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/blog/category/blog/page/:n",
+  "destination": "/blog/page/:n/"
+ },
+ {
+  "source": "/blog/category/units",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/state",
+  "destination": "/"
+ },
+ {
+  "source": "/test-page",
+  "destination": "/"
+ },
+ {
+  "source": "/white-label-solutions",
+  "destination": "/"
+ },
+ {
+  "source": "/checkout",
+  "destination": "/self-storage-locations/",
+  "permanent": false
+ },
+ {
+  "source": "/checkout/full-form",
+  "destination": "/self-storage-locations/",
+  "permanent": false
+ },
+ {
+  "source": "/signing-success",
+  "destination": "/self-storage-locations/",
+  "permanent": false
+ },
+ {
+  "source": "/terms-and-conditions",
+  "destination": "/terms/"
+ },
+ {
+  "source": "/blog/author/:name*",
+  "destination": "/blog/"
+ },
+ {
+  "source": "/all-locations",
+  "destination": "/self-storage-locations/"
  }
 ]

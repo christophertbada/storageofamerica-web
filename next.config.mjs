@@ -5,7 +5,7 @@ const nextConfig = {
   // The current site's URLs all end in a slash. Keep them exactly that way.
   trailingSlash: true,
   async redirects() {
-    return redirects.map((r) => ({ source: r.source, destination: r.destination, permanent: true }));
+    return redirects.map((r) => ({ source: r.source, destination: r.destination, permanent: r.permanent !== false }));
   },
   async headers() {
     // Keep every non-production deployment out of search results.
