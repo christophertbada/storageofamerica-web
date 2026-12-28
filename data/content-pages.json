@@ -1088,7 +1088,7 @@
    },
    {
     "t": "p",
-    "x": "We require a government-issued photo identification card, such as your driver’s license, passport, or state identification card."
+    "x": "We require a government-issued photo identification card, such as your driver’s license, passport, or state identification card. You’ll upload it after you pay, before you get your gate code."
    },
    {
     "t": "h2",
@@ -1120,11 +1120,11 @@
    },
    {
     "t": "h3",
-    "x": "Do you require rental insurance?"
+    "x": "Do I need insurance for my storage unit?"
    },
    {
     "t": "p",
-    "x": "We do require <a href=\"/tenant-protection-plan/\"><strong>rental insurance</strong></a> at Storage of America. On the day your lease begins, we require proof of insurance or participation in our Tenant Protection Plan. Please contact us for more details."
+    "x": "Every unit needs coverage, but you don’t have to decide at checkout. Add our <a href=\"/tenant-protection-plan/\"><strong>Tenant Protection Plan</strong></a> when you rent, or upload proof of your own insurance within 14 days of move-in. If we don’t receive proof by then, you’ll be enrolled in the Basic plan ($10 a month for $2,000 of coverage)."
    },
    {
     "t": "h3",

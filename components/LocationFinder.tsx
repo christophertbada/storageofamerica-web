@@ -6,7 +6,9 @@ import { FEATURE_LABEL, facilityPhotos, STATES, telHref } from '../lib/facilitie
 
 const FILTERS: Feature[] = ['climate', 'driveup', 'parking', 'smart', 'office'];
 
-export default function LocationFinder({ facilities }: { facilities: Facility[] }) {
+import Stars from './Stars';
+
+export default function LocationFinder({ facilities, ratings = {} }: { facilities: Facility[]; ratings?: Record<string, { rating: number; count: number }> }) {
   const [state, setState] = useState('IN');
   const [q, setQ] = useState('');
   const [on, setOn] = useState<Feature[]>([]);
@@ -44,6 +46,7 @@ export default function LocationFinder({ facilities }: { facilities: Facility[] 
             {facilityPhotos(f.slug)[0] && <img src={facilityPhotos(f.slug)[0]} alt={`Storage of America ${f.name}`} loading="lazy" />}
             <div className="loc-body">
             <h3><Link href={`/${f.slug}/`}>{f.name}</Link></h3>
+            {ratings[f.slug] && <p className="card-rating"><Stars value={ratings[f.slug].rating} size={14} /> {ratings[f.slug].rating.toFixed(1)} ({ratings[f.slug].count})</p>}
             <p className="muted">{f.street}, {f.city}, {f.state} {f.zip}<br /><a href={telHref(f.phone)}>{f.phone}</a></p>
             <div className="tags">{f.features.map((x) => <span key={x} className="tag">{FEATURE_LABEL[x]}</span>)}</div>
             <div className="loc-foot">

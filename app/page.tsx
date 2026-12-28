@@ -7,6 +7,10 @@ import SizeGuide from '../components/SizeGuide';
 import { facilities, FEATURE_LABEL, type Feature } from '../lib/facilities';
 import { COMPANY_FAQS, DISCOUNT_GROUPS, STEPS } from '../lib/content';
 import home from '../data/home.json';
+import { getAllRatings } from '../lib/google';
+import Stars from '../components/Stars';
+
+export const revalidate = 86400;
 
 export const metadata: Metadata = { title: home.title, description: home.description, alternates: { canonical: '/' } };
 
@@ -18,14 +22,15 @@ const types: { f: Feature; d: string }[] = [
   { f: 'office', d: 'Small office space at select locations.' },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const ratings = await getAllRatings(facilities);
   const count = (f: Feature) => facilities.filter((x) => x.features.includes(f)).length;
   return (
     <>
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="rating">★★★★★ <b>[4.8]</b> from [000] Google reviews</p>
+            {ratings.overall && <p className="rating"><Stars value={ratings.overall.rating} /> <b>{ratings.overall.rating.toFixed(1)}</b> from {ratings.overall.count.toLocaleString()} Google reviews</p>}
             <h1>{home.h1}</h1>
             <p className="lead">{facilities.length} locations across Illinois, Indiana, Michigan, Missouri and Ohio. See live prices, reserve free, or rent online in about 5 minutes.</p>
             <HeroSearch />
@@ -61,7 +66,7 @@ export default function Home() {
         <div className="wrap">
           <h2>Find your location</h2>
           <p className="muted">{facilities.length} facilities. Rent any of them online, any time.</p>
-          <LocationFinder facilities={facilities} />
+          <LocationFinder facilities={facilities} ratings={ratings.map} />
         </div>
       </section>
 

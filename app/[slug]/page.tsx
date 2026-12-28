@@ -10,12 +10,16 @@ import PageHero from '../../components/PageHero';
 import CtaBand from '../../components/CtaBand';
 import { COMPANY } from '../../lib/facilities';
 import SizeGuide from '../../components/SizeGuide';
+import Reviews from '../../components/Reviews';
+import Stars from '../../components/Stars';
+import { getPlace } from '../../lib/google';
 import TrustStrip from '../../components/TrustStrip';
 import FacilityCards from '../../components/FacilityCards';
 import { GATE_HOURS } from '../../lib/content';
 import { sampleUnits } from '../../lib/units';
 
 export const dynamicParams = false;
+export const revalidate = 86400; // refresh Google ratings daily
 // One top-level route serves both facility pages and the carried-over content pages (About, FAQs, etc.).
 export const generateStaticParams = () => [...facilities.map((f) => ({ slug: f.slug })), ...Object.keys(contentPages).map((slug) => ({ slug }))];
 
@@ -43,6 +47,7 @@ export default async function Page({ params }: P) {
   const f = getFacility(slug);
   if (!f) notFound();
   const photos = facilityPhotos(f.slug);
+  const place = await getPlace(f);
   const city = multiCities().find((m) => m.state === f.state && m.city === f.city);
   const nearby = facilities.filter((x) => x.state === f.state && x.slug !== f.slug).sort((a, b) => Number(b.city === f.city) - Number(a.city === f.city)).slice(0, 3);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.faqs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) };
@@ -52,6 +57,7 @@ export default async function Page({ params }: P) {
     url: `https://storageofamerica.com/${f.slug}/`, image: photos.map((p) => `https://storageofamerica.com${p}`),
     openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '06:00', closes: '21:00' },
     parentOrganization: { '@type': 'Organization', name: 'Storage of America', url: 'https://storageofamerica.com/' },
+    ...(place ? { aggregateRating: { '@type': 'AggregateRating', ratingValue: place.rating, reviewCount: place.count } } : {}),
     address: { '@type': 'PostalAddress', streetAddress: f.street, addressLocality: f.city, addressRegion: f.state, postalCode: f.zip, addressCountry: 'US' },
   };
   return (
@@ -65,6 +71,7 @@ export default async function Page({ params }: P) {
             <nav className="crumbs" aria-label="Breadcrumb"><Link href="/self-storage-locations/">Locations</Link> › <Link href={`/self-storage-locations/${stateSlug(f.state)}/`}>{STATES[f.state]}</Link> › {city ? <Link href={`/self-storage-locations/${stateSlug(f.state)}/${city.slug}/`}>{f.city}</Link> : f.city}</nav>
             <h1>{f.h1}</h1>
             <p className="fac-sub">{f.name} · {f.street}, {f.city}, {f.state} {f.zip}</p>
+            {place && <a className="fac-rating" href="#reviews"><Stars value={place.rating} /> <b>{place.rating.toFixed(1)}</b> · {place.count} Google reviews</a>}
             <div className="fac-meta">
               <a href={telHref(f.phone)}>{f.phone}</a>
               <span>Gate access {GATE_HOURS}</span>
@@ -80,7 +87,7 @@ export default async function Page({ params }: P) {
         <div className="wrap">
           {f.heroH2 && <h2>{f.heroH2}</h2>}
           {f.heroP && <p className="muted">{f.heroP}</p>}
-          <UnitPicker units={sampleUnits(f.features)} name={f.name} />
+          <UnitPicker units={sampleUnits(f.features)} name={f.name} slug={f.slug} />
         </div>
       </section>
 
@@ -104,6 +111,8 @@ export default async function Page({ params }: P) {
           </ul>
         </div>
       </section>
+
+      {place && place.reviews.length > 0 && <div id="reviews"><Reviews place={place} name={f.name} /></div>}
 
       <section className="section section-tight">
         <div className="wrap">
