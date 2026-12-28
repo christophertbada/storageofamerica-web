@@ -4,7 +4,7 @@ url: https://storageofamerica.com/blog/downsizing-checklist-for-retirees/
 published: 2025-07-24
 modified: 2025-07-30
 seo_title: "The Ultimate Home Downsizing Checklist for Retirees | Storage Of America"
-meta_description: "If you’re a retiree thinking about downsizing your home, don’t worry! We’ve got you covered with the ultimate home downsizing checklist. Let us guide you th ..."
+meta_description: "A step-by-step home downsizing checklist for retirees: what to keep, sell, donate or store, and how a storage unit can make the move easier."
 featured_image: ../images/19-1-1500x1000.jpg
 ---
 # The Ultimate Home Downsizing Checklist for Retirees

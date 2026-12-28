@@ -9,6 +9,9 @@ import Blocks from '../../components/Blocks';
 import PageHero from '../../components/PageHero';
 import CtaBand from '../../components/CtaBand';
 import { COMPANY } from '../../lib/facilities';
+import SizeGuide from '../../components/SizeGuide';
+import TrustStrip from '../../components/TrustStrip';
+import FacilityCards from '../../components/FacilityCards';
 import { GATE_HOURS } from '../../lib/content';
 import { sampleUnits } from '../../lib/units';
 
@@ -41,15 +44,20 @@ export default async function Page({ params }: P) {
   if (!f) notFound();
   const photos = facilityPhotos(f.slug);
   const city = multiCities().find((m) => m.state === f.state && m.city === f.city);
+  const nearby = facilities.filter((x) => x.state === f.state && x.slug !== f.slug).sort((a, b) => Number(b.city === f.city) - Number(a.city === f.city)).slice(0, 3);
+  const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.faqs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) };
   const mapQ = encodeURIComponent(`Storage of America ${f.street}, ${f.city}, ${f.state} ${f.zip}`);
   const jsonLd = {
     '@context': 'https://schema.org', '@type': 'SelfStorage', name: `Storage of America – ${f.name}`, telephone: f.phone,
-    url: `https://storageofamerica.com/${f.slug}/`,
+    url: `https://storageofamerica.com/${f.slug}/`, image: photos.map((p) => `https://storageofamerica.com${p}`),
+    openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '06:00', closes: '21:00' },
+    parentOrganization: { '@type': 'Organization', name: 'Storage of America', url: 'https://storageofamerica.com/' },
     address: { '@type': 'PostalAddress', streetAddress: f.street, addressLocality: f.city, addressRegion: f.state, postalCode: f.zip, addressCountry: 'US' },
   };
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      {f.faqs.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />}
       <section className="fac-hero">
         <img src={photos[0] || '/images/building-flag.jpg'} alt={`Storage of America ${f.name}, ${f.city}`} />
         <div className="fac-band">
@@ -67,6 +75,7 @@ export default async function Page({ params }: P) {
         </div>
       </section>
 
+      <TrustStrip />
       <section className="section">
         <div className="wrap">
           {f.heroH2 && <h2>{f.heroH2}</h2>}
@@ -96,6 +105,14 @@ export default async function Page({ params }: P) {
         </div>
       </section>
 
+      <section className="section section-tight">
+        <div className="wrap">
+          <h2>Not sure what size you need?</h2>
+          <SizeGuide compact />
+          <p className="muted"><Link href="/storage-unit-size-guide/">See the full size guide</Link> or chat with us and we’ll help you pick.</p>
+        </div>
+      </section>
+
       {f.sections.length > 0 && (
         <section className="section">
           <div className="wrap narrow prose">
@@ -109,6 +126,15 @@ export default async function Page({ params }: P) {
       {f.faqs.length > 0 && (
         <section className="section section-alt">
           <div className="wrap narrow"><h2>Frequently asked questions</h2><Faq items={f.faqs} /></div>
+        </section>
+      )}
+
+      {nearby.length > 0 && (
+        <section className="section">
+          <div className="wrap">
+            <h2>Other locations near {f.city}</h2>
+            <FacilityCards list={nearby} />
+          </div>
         </section>
       )}
     </>

@@ -4,7 +4,7 @@ url: https://storageofamerica.com/blog/indianapolis-colts-fan-guide-when-did-the
 published: 2025-07-24
 modified: 2025-07-30
 seo_title: "Indianapolis Colts Fan Guide: When Did the Colts Win the Super Bowl? | Storage Of America"
-meta_description: "This Indianapolis Colts fan guide contains information on Colts history and players, the best places to watch Colts games, Colts community events, and more. ..."
+meta_description: "An Indianapolis Colts fan guide: the Super Bowl XLI win, team history and game-day tips for fans in the Indianapolis area."
 featured_image: ../images/10-1500x1000.jpg
 ---
 # Indianapolis Colts Fan Guide: When Did the Colts Win the Super Bowl?

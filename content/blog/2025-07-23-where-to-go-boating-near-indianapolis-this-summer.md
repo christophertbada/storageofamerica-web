@@ -4,7 +4,7 @@ url: https://storageofamerica.com/blog/where-to-go-boating-near-indianapolis-thi
 published: 2025-07-23
 modified: 2025-07-31
 seo_title: "Where To Go Boating Near Indianapolis This Summer | Storage Of America"
-meta_description: "Is it just us, or does it feel like it’s been too long since last summer? Finally, the warmth has returned, and that means it’s time to pull the trusty boat ..."
+meta_description: "The best lakes and reservoirs for boating near Indianapolis this summer, plus tips for storing your boat between trips."
 featured_image: ../images/3-1500x1000.jpg
 ---
 # Where To Go Boating Near Indianapolis This Summer

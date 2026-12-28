@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import type { Unit } from '../lib/units';
 import { DISCOUNT_GROUPS, PROTECTION } from '../lib/content';
+import { fitsFor } from '../lib/sizes';
 
 type Plan = (typeof PROTECTION)[number]['id'] | 'own';
 const SIZES = [
@@ -31,14 +32,14 @@ export default function UnitPicker({ units, name }: { units: Unit[]; name: strin
           {list.map((u) => (
             <li key={u.id} className={'unit-row' + (u.id === sel ? ' on' : '')}>
               <div className="unit-size">{u.size}</div>
-              <div className="unit-info"><b>{u.type}</b><span className="muted">{u.floor}</span>{u.left <= 2 && <span className="left">Only {u.left} left</span>}</div>
+              <div className="unit-info"><b>{u.type}</b><span className="muted">{u.floor} · Fits {fitsFor(u.w, u.l).toLowerCase()}</span>{u.left <= 2 && <span className="left">Only {u.left} left</span>}</div>
               <div className="unit-price"><small>Promo rate <s>${u.standard}</s></small><b>${u.promo}/mo</b></div>
-              <button className="btn btn-primary" onClick={() => setSel(u.id)}>{u.id === sel ? 'Selected' : 'Select'}</button>
+              <button className="btn btn-primary" onClick={() => { setSel(u.id); if (window.innerWidth < 900) document.getElementById('checkout')?.scrollIntoView({ behavior: 'smooth' }); }}>{u.id === sel ? 'Selected' : 'Select'}</button>
             </li>
           ))}
         </ul>
       </div>
-      <aside className="checkout" aria-label="Your unit">
+      <aside className="checkout" id="checkout" aria-label="Your unit">
         <h3>Your unit at {name}</h3>
         {unit ? (
           <>
@@ -72,10 +73,21 @@ export default function UnitPicker({ units, name }: { units: Unit[]; name: strin
             <button className="btn btn-primary btn-block btn-lg" disabled title="Checkout connects to SiteLink in the next phase">
               {mode === 'rent' ? 'Continue to rent' : 'Reserve free'}
             </button>
+            <ul className="assure">
+              <li>No deposit. Month to month.</li>
+              <li>Move out any time with 3 days notice.</li>
+              <li>Price shown is the price you pay.</li>
+            </ul>
             <p className="fine">{mode === 'rent' ? 'Card or bank account. Autopay included. Gate code when you’re done.' : 'Holds your unit up to 30 days. Nothing to pay today.'}</p>
           </>
         ) : <p className="muted">Pick a unit to see your total.</p>}
       </aside>
+      {unit && (
+        <div className="rent-bar" role="region" aria-label="Selected unit">
+          <div><b>{unit.size} · ${unit.promo}/mo</b><small>{unit.type} · promo rate</small></div>
+          <a href="#checkout" className="btn btn-primary">{mode === 'rent' ? 'Rent now' : 'Reserve free'}</a>
+        </div>
+      )}
     </div>
   );
 }

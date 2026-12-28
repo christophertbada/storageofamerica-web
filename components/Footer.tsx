@@ -22,6 +22,7 @@ export default function Footer() {
           </ul>
           <h4 className="mt">Help</h4>
           <ul>
+            <li><Link href="/storage-unit-size-guide/">Size guide</Link></li>
             <li><Link href="/storage-faqs/">Storage FAQs</Link></li>
             <li><Link href="/packing-and-storage-tips/">Packing tips</Link></li>
             <li><Link href="/tenant-protection-plan/">Tenant Protection Plan</Link></li>

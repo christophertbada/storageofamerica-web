@@ -4,7 +4,7 @@ url: https://storageofamerica.com/blog/moving-to-indianapolis/
 published: 2025-07-24
 modified: 2025-07-30
 seo_title: "Moving to Indianapolis: A Guide | Storage Of America"
-meta_description: "The vibrant city of Indianapolis has something for everyone, from world-class museums to professional sports. With affordable living costs and plenty of act ..."
+meta_description: "Moving to Indianapolis? A guide to neighborhoods, cost of living, things to do and how self storage can make your move easier."
 featured_image: ../images/13.jpg
 ---
 # Moving to Indianapolis: A Guide

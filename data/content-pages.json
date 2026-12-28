@@ -1,8 +1,8 @@
 {
  "about-us": {
   "path": "/about-us/",
-  "title": "About Us | Storage Of America",
-  "description": "About Us Who We Are?Storage Of America provides dependable and affordable self storage solutions across the Midwest, proudly serving customers throughout Il ...",
+  "title": "About Storage of America | Family-Owned Midwest Self Storage",
+  "description": "Storage of America is a family-owned self storage company with 29 locations in Illinois, Indiana, Michigan, Missouri and Ohio. Rent online in minutes.",
   "h1": "About Us",
   "blocks": [
    {
@@ -114,12 +114,14 @@
     "t": "p",
     "x": "For support, call <a href=\"tel:(888) 368 5844\"><strong>(888) 368-5844</strong></a> or email <a href=\"/about-us/info@storageofamerica.com\"><strong>info@storageofamerica.com</strong></a>."
    }
-  ]
+  ],
+  "oldTitle": "About Us | Storage Of America",
+  "oldDescription": "About Us Who We Are?Storage Of America provides dependable and affordable self storage solutions across the Midwest, proudly serving customers throughout Il ..."
  },
  "boat-storage": {
   "path": "/boat-storage/",
-  "title": "Boat Storage | Storage Of America",
-  "description": "Boat Storage Similar to RVs, boats are often considered by HOAs to be an eyesore and are restricted from being parked in your driveway. If you have a more l ...",
+  "title": "Boat Storage and Parking | Storage of America",
+  "description": "Store your boat at a gated Storage of America location. Indoor units and outdoor parking spaces, month-to-month rentals, and online rental in minutes.",
   "h1": "Boat Storage",
   "blocks": [
    {
@@ -192,12 +194,14 @@
      "<strong><a href=\"/self-storage-locations/indiana/indianapolis/7339-e-washington-st-46219/\">Boat Storage in Indianapolis, IN on E Washington St. </a></strong>"
     ]
    }
-  ]
+  ],
+  "oldTitle": "Boat Storage | Storage Of America",
+  "oldDescription": "Boat Storage Similar to RVs, boats are often considered by HOAs to be an eyesore and are restricted from being parked in your driveway. If you have a more l ..."
  },
  "business-storage": {
   "path": "/business-storage/",
-  "title": "Business Storage | Storage Of America",
-  "description": "Business Storage Business StorageWhether you work in retail, manufacturing, construction, or run your own business, there is no such thing as having “too mu ...",
+  "title": "Business Storage Units for Inventory & Equipment | Storage of America",
+  "description": "Storage units for business inventory, equipment, records and supplies. Drive-up access, offices at select locations, month-to-month rentals online.",
   "h1": "Business Storage",
   "blocks": [
    {
@@ -305,12 +309,14 @@
      "<a href=\"https://www.storageofamerica.com/self-storage-locations/ohio/trotwood/2800-shiloh-springs-rd-45426/\"><strong>Business storage in Trotwood, OH</strong></a>"
     ]
    }
-  ]
+  ],
+  "oldTitle": "Business Storage | Storage Of America",
+  "oldDescription": "Business Storage Business StorageWhether you work in retail, manufacturing, construction, or run your own business, there is no such thing as having “too mu ..."
  },
  "climate-controlled-storage": {
   "path": "/climate-controlled-storage/",
-  "title": "Climate Controlled Storage | Storage Of America",
-  "description": "Climate Controlled Storage Climate Controlled StorageGot some temperature-sensitive items that you’re not confident putting in self storage? With climate co ...",
+  "title": "Climate Controlled Storage Units | Storage of America",
+  "description": "Protect furniture, electronics, documents and keepsakes from heat, cold and humidity. Climate-controlled units at 22 locations. Rent online in minutes.",
   "h1": "Climate Controlled Storage",
   "blocks": [
    {
@@ -393,12 +399,14 @@
      "<a href=\"https://www.storageofamerica.com/self-storage-locations/ohio/trotwood/2800-shiloh-springs-rd-45426/\"><strong>Climate-controlled storage in Trotwood, OH</strong></a>"
     ]
    }
-  ]
+  ],
+  "oldTitle": "Climate Controlled Storage | Storage Of America",
+  "oldDescription": "Climate Controlled Storage Climate Controlled StorageGot some temperature-sensitive items that you’re not confident putting in self storage? With climate co ..."
  },
  "contact-us": {
   "path": "/contact-us/",
-  "title": "Contact Us | Storage Of America",
-  "description": "Contact Us We’re always happy to help you!Please choose the facility you are renting from by using the drop down menu and enter your contact information. Fi ...",
+  "title": "Contact Storage of America | Help 24/7 by Chat, Call or Text",
+  "description": "Questions about a unit, your account or a payment? Contact Storage of America any time by chat, call or text, or find your location’s phone number.",
   "h1": "Contact Us",
   "blocks": [
    {
@@ -409,12 +417,14 @@
     "t": "p",
     "x": "Please choose the facility you are renting from by using the drop down menu and enter your contact information."
    }
-  ]
+  ],
+  "oldTitle": "Contact Us | Storage Of America",
+  "oldDescription": "Contact Us We’re always happy to help you!Please choose the facility you are renting from by using the drop down menu and enter your contact information. Fi ..."
  },
  "packing-and-storage-tips": {
   "path": "/packing-and-storage-tips/",
-  "title": "Packing and Storage Tips | Storage Of America",
-  "description": "Packing and Storage Tips Packing and Storage TipsWhether you are a first-time storage unit renter or have been using one for years, it never hurts to get a  ...",
+  "title": "Packing and Storage Tips for Your Storage Unit | Storage of America",
+  "description": "How to pack, label and arrange your storage unit so everything stays safe and easy to find. Practical tips from Storage of America.",
   "h1": "Packing and Storage Tips",
   "blocks": [
    {
@@ -609,13 +619,15 @@
     "t": "p",
     "x": "Now that you know the basics on how to safely pack and store your belongings, take the next step and reserve your storage unit online today! You can give your<a href=\"/self-storage-locations/\"><strong> nearest Storage of America location</strong></a> a call for more information on availability and storage features, or <a href=\"/contact-us/\"><strong>contact us virtually</strong></a> with any questions you may have."
    }
-  ]
+  ],
+  "oldTitle": "Packing and Storage Tips | Storage Of America",
+  "oldDescription": "Packing and Storage Tips Packing and Storage TipsWhether you are a first-time storage unit renter or have been using one for years, it never hurts to get a  ..."
  },
  "privacy-policy": {
   "path": "/privacy-policy/",
-  "title": "Privacy Policy | Storage Of America",
-  "description": "Privacy Policy Privacy Policy Updates Storage of America may find it necessary to periodically update our privacy policy to keep up with the ever changing n ...",
-  "h1": "",
+  "title": "Privacy Policy | Storage of America",
+  "description": "How Storage of America collects, uses and protects your personal information.",
+  "h1": "Privacy Policy",
   "blocks": [
    {
     "t": "p",
@@ -697,12 +709,14 @@
     "t": "p",
     "x": "Notices with respect to this website should be sent to: Self Storage Units in Indianapolis – 62nd, Self Storage Units in Indianapolis – 62nd, 4225 W 62nd St, Indianapolis, IN 46268. We will review and address all notices that comply with the policies above. We suggest that you consult your legal advisor before filing a notice or counter-notice. Also, be aware that you may be liable for damages if you make a false claim of privacy violations."
    }
-  ]
+  ],
+  "oldTitle": "Privacy Policy | Storage Of America",
+  "oldDescription": "Privacy Policy Privacy Policy Updates Storage of America may find it necessary to periodically update our privacy policy to keep up with the ever changing n ..."
  },
  "residential-storage": {
   "path": "/residential-storage/",
-  "title": "Residential Storage | Storage Of America",
-  "description": "Residential Storage Residential StorageBeing a homeowner is a big responsibility, and often comes with many major transitions—whether that means moving to a ...",
+  "title": "Residential Storage Units for Moving & Decluttering | Storage of America",
+  "description": "Storage units for moving, remodeling, downsizing or decluttering. Month-to-month rentals, many sizes, and online rental at 29 Midwest locations.",
   "h1": "Residential Storage",
   "blocks": [
    {
@@ -806,12 +820,14 @@
      "<a href=\"https://www.storageofamerica.com/self-storage-locations/ohio/trotwood/2800-shiloh-springs-rd-45426/\"><strong>Residential storage in Trotwood, OH</strong></a>"
     ]
    }
-  ]
+  ],
+  "oldTitle": "Residential Storage | Storage Of America",
+  "oldDescription": "Residential Storage Residential StorageBeing a homeowner is a big responsibility, and often comes with many major transitions—whether that means moving to a ..."
  },
  "safety-features": {
   "path": "/safety-features/",
-  "title": "Safety Features | Storage Of America",
-  "description": "Safety Features One of the most important questions you should always ask when looking for a storage unit is, “what security features are available at your  ...",
+  "title": "Self Storage Security & Safety Features | Storage of America",
+  "description": "Gated access with personal codes, video recording, fenced and well-lit properties, and StorageDefender smart units at select Storage of America locations.",
   "h1": "Safety Features",
   "blocks": [
    {
@@ -840,7 +856,7 @@
    },
    {
     "t": "p",
-    "x": "Our fully fenced facilities mean there’s only one way in and out of the facility, making it easier for our staff to track who is coming and going."
+    "x": "Our fully fenced facilities mean there’s only one way in and out of the facility, so every entry is tracked by your personal gate code."
    },
    {
     "t": "h3",
@@ -899,12 +915,14 @@
     "t": "p",
     "x": "At Storage of America, we know how important your belongings are. Whether you’re storing your entire home or just a few items from the garage, you deserve to have peace of mind while those items are in storage. That’s why we’ve gone to great lengths to safeguard our facility for our customers. If you’re looking for a facility where peace of mind meets space, you’ve come to the right place. <a href=\"/self-storage-locations/\"><strong>Find a storage facility near you</strong></a> and rent your unit today!"
    }
-  ]
+  ],
+  "oldTitle": "Safety Features | Storage Of America",
+  "oldDescription": "Safety Features One of the most important questions you should always ask when looking for a storage unit is, “what security features are available at your  ..."
  },
  "soa-referral-club": {
   "path": "/soa-referral-club/",
-  "title": "SOA Referral Club | Storage Of America",
-  "description": "SOA Referral Club Join the SOA Referral Club! Storage of America’s Tenant Referral ClubEarn $100 rent credit for every new referral that rents a new unit!*C ...",
+  "title": "Referral Club: Earn $100 Rent Credit | Storage of America",
+  "description": "Refer a friend to Storage of America and earn a $100 rent credit when they rent a unit. See how the Referral Club works.",
   "h1": "SOA Referral Club",
   "blocks": [
    {
@@ -964,12 +982,14 @@
     "t": "p",
     "x": "Thank you for choosing Storage of America!"
    }
-  ]
+  ],
+  "oldTitle": "SOA Referral Club | Storage Of America",
+  "oldDescription": "SOA Referral Club Join the SOA Referral Club! Storage of America’s Tenant Referral ClubEarn $100 rent credit for every new referral that rents a new unit!*C ..."
  },
  "storage-faqs": {
   "path": "/storage-faqs/",
-  "title": "Storage FAQs | Storage Of America",
-  "description": "Storage FAQs Frequently Asked QuestionsIf you’re renting a self storage unit for the first time, have questions about a certain unit type, or need a general ...",
+  "title": "Self Storage FAQs: Renting, Access, Payments | Storage of America",
+  "description": "Answers to common self storage questions: unit sizes, what you can store, access hours, payments, protection plans and moving out.",
   "h1": "Storage FAQs",
   "blocks": [
    {
@@ -1161,12 +1181,14 @@
     "t": "p",
     "x": "If you have any questions or concerns about your storage unit, the facility, or how to move into your space, <a href=\"/contact-us/\"><strong>contact your facility’s management team</strong></a> today!"
    }
-  ]
+  ],
+  "oldTitle": "Storage FAQs | Storage Of America",
+  "oldDescription": "Storage FAQs Frequently Asked QuestionsIf you’re renting a self storage unit for the first time, have questions about a certain unit type, or need a general ..."
  },
  "student-storage": {
   "path": "/student-storage/",
-  "title": "Student Storage | Storage Of America",
-  "description": "Student Storage College Student Storage UnitsAre you a college student searching for extra space? Look no further. Storage of America offers options for aff ...",
+  "title": "Student Storage Units for Summer & Study Abroad | Storage of America",
+  "description": "Affordable student storage for summer break, study abroad and moving between dorms. Small units, month-to-month rentals, rent online in minutes.",
   "h1": "Student Storage",
   "blocks": [
    {
@@ -1306,12 +1328,14 @@
      "<a href=\"https://www.storageofamerica.com/self-storage-locations/ohio/trotwood/2800-shiloh-springs-rd-45426/\"><strong>Student storage in Trotwood, OH</strong></a>"
     ]
    }
-  ]
+  ],
+  "oldTitle": "Student Storage | Storage Of America",
+  "oldDescription": "Student Storage College Student Storage UnitsAre you a college student searching for extra space? Look no further. Storage of America offers options for aff ..."
  },
  "tenant-protection-plan": {
   "path": "/tenant-protection-plan/",
-  "title": "Tenant Protection Plan | Storage Of America",
-  "description": "Tenant Protection Plan Sleep easy knowing your stored items are protected.What is the Tenant Protection Plan? At Storage of America, we offer a Tenant Prote ...",
+  "title": "Tenant Protection Plan: Coverage From $10/mo | Storage of America",
+  "description": "Protect your stored belongings with Storage of America’s Tenant Protection Plan: $2,000, $3,500 or $5,000 of coverage for $10, $15 or $20 a month.",
   "h1": "Tenant Protection Plan",
   "blocks": [
    {
@@ -1359,12 +1383,14 @@
     "t": "p",
     "x": "<strong>Where do I learn more?<br></strong>Learn more and select your coverage during the rental process, or contact our team for additional details."
    }
-  ]
+  ],
+  "oldTitle": "Tenant Protection Plan | Storage Of America",
+  "oldDescription": "Tenant Protection Plan Sleep easy knowing your stored items are protected.What is the Tenant Protection Plan? At Storage of America, we offer a Tenant Prote ..."
  },
  "terms": {
   "path": "/terms/",
-  "title": "Terms & Conditions | Storage Of America",
-  "description": "",
+  "title": "Terms and Conditions | Storage of America",
+  "description": "Terms and conditions for using the Storage of America website.",
   "h1": "Terms & Conditions",
   "blocks": [
    {
@@ -1478,12 +1504,14 @@
     "t": "p",
     "x": "You agree to defend, indemnify and hold harmless Self Storage Units in Indianapolis – 62nd , its contractors, and its licensors, and their respective directors, officers, employees and agents from and against any and all claims and expenses, including legal fees, arising out of your use of the website and services, including but not limited to out of your violation of any representation or warranty contained in these Terms and Conditions. Notices with respect to this website should be sent to: Self Storage Units in Indianapolis – 62nd, 4225 W 62nd St, Indianapolis, IN 46268. We will review and address all notices that comply with the requirements above. We suggest that you consult your legal advisor before filing a notice or counter-notice. Also, be aware that you may be liable for damages if you make a false claim of copyright infringement."
    }
-  ]
+  ],
+  "oldTitle": "Terms & Conditions | Storage Of America",
+  "oldDescription": ""
  },
  "vehicle-and-rv-storage": {
   "path": "/vehicle-and-rv-storage/",
-  "title": "Vehicle and RV Storage | Storage Of America",
-  "description": "Vehicle and RV Storage Vehicle and RV StorageVehicles like RVs, boats, and cars can’t simply be stored anywhere—and some HOAs don’t allow you to store certa ...",
+  "title": "Vehicle, RV & Boat Parking and Storage | Storage of America",
+  "description": "Gated parking and drive-up storage for cars, RVs, trailers and boats at select Storage of America locations. Month-to-month and online rental.",
   "h1": "Vehicle and RV Storage",
   "blocks": [
    {
@@ -1556,6 +1584,8 @@
      "<a href=\"https://www.storageofamerica.com/self-storage-locations/indiana/indianapolis/7339-e-washington-st-46219/\"><strong>RV storage and vehicle storage in Indianapolis, IN on E Washington St. </strong></a>"
     ]
    }
-  ]
+  ],
+  "oldTitle": "Vehicle and RV Storage | Storage Of America",
+  "oldDescription": "Vehicle and RV Storage Vehicle and RV StorageVehicles like RVs, boats, and cars can’t simply be stored anywhere—and some HOAs don’t allow you to store certa ..."
  }
 }

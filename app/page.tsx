@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import LocationFinder from '../components/LocationFinder';
 import Faq from '../components/Faq';
+import HeroSearch from '../components/HeroSearch';
+import SizeGuide from '../components/SizeGuide';
 import { facilities, FEATURE_LABEL, type Feature } from '../lib/facilities';
 import { COMPANY_FAQS, DISCOUNT_GROUPS, STEPS } from '../lib/content';
 import home from '../data/home.json';
@@ -26,10 +28,8 @@ export default function Home() {
             <p className="rating">★★★★★ <b>[4.8]</b> from [000] Google reviews</p>
             <h1>{home.h1}</h1>
             <p className="lead">{facilities.length} locations across Illinois, Indiana, Michigan, Missouri and Ohio. See live prices, reserve free, or rent online in about 5 minutes.</p>
-            <div className="hero-ctas">
-              <Link href="#locations" className="btn btn-primary btn-lg">Find storage near me</Link>
-              <a href="#how" className="btn btn-ghost btn-lg">How renting works</a>
-            </div>
+            <HeroSearch />
+            <p className="hero-links"><Link href="#locations">Browse all {facilities.length} locations</Link> · <a href="#how">How renting works</a></p>
           </div>
           <img className="hero-img" src="/images/building-flag.jpg" alt="Storage of America building with the American flag" />
         </div>
@@ -73,6 +73,14 @@ export default function Home() {
               <div key={t.f} className="type-card"><h3>{FEATURE_LABEL[t.f]}</h3><p>{t.d}</p><small>{count(t.f)} locations</small></div>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section section-alt">
+        <div className="wrap">
+          <h2>What size do you need?</h2>
+          <SizeGuide compact />
+          <p className="muted"><Link href="/storage-unit-size-guide/">See what fits in each size</Link></p>
         </div>
       </section>
 

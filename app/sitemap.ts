@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${b}/` },
     { url: `${b}/self-storage-locations/` },
+    { url: `${b}/storage-unit-size-guide/` },
     ...Object.keys(STATES).map((c) => ({ url: `${b}/self-storage-locations/${stateSlug(c)}/` })),
     ...multiCities().map((c) => ({ url: `${b}/self-storage-locations/${stateSlug(c.state)}/${c.slug}/` })),
     ...facilities.map((f) => ({ url: `${b}/${f.slug}/` })),

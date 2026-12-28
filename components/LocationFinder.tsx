@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Facility, Feature } from '../lib/facilities';
 import { FEATURE_LABEL, facilityPhotos, STATES, telHref } from '../lib/facilities';
 
@@ -10,6 +10,7 @@ export default function LocationFinder({ facilities }: { facilities: Facility[] 
   const [state, setState] = useState('IN');
   const [q, setQ] = useState('');
   const [on, setOn] = useState<Feature[]>([]);
+  useEffect(() => { const v = new URLSearchParams(window.location.search).get('q'); if (v) setQ(v); }, []);
   const list = useMemo(() => {
     const term = q.trim().toLowerCase();
     return facilities.filter((f) =>
