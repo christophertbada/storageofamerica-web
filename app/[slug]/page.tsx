@@ -49,6 +49,8 @@ export default async function Page({ params }: P) {
   const photos = facilityPhotos(f.slug);
   const place = await getPlace(f);
   const city = multiCities().find((m) => m.state === f.state && m.city === f.city);
+  // Two SiteLink locations can share one property and gate (Broadway, Crawfordsville, Trotwood).
+  const sibling = facilities.find((x) => x.slug !== f.slug && x.street === f.street && x.city === f.city);
   const nearby = facilities.filter((x) => x.state === f.state && x.slug !== f.slug).sort((a, b) => Number(b.city === f.city) - Number(a.city === f.city)).slice(0, 3);
   const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: f.faqs.map((q) => ({ '@type': 'Question', name: q.q, acceptedAnswer: { '@type': 'Answer', text: q.a } })) };
   const mapQ = encodeURIComponent(`Storage of America ${f.street}, ${f.city}, ${f.state} ${f.zip}`);
@@ -83,6 +85,11 @@ export default async function Page({ params }: P) {
       </section>
 
       <TrustStrip />
+      {sibling && (
+        <div className="wrap">
+          <p className="sibling-note">Same property and gate as <Link href={`/${sibling.slug}/`}>{sibling.name}</Link>. Each lists its own units, so check both for the size you need.</p>
+        </div>
+      )}
       <section className="section">
         <div className="wrap">
           {f.heroH2 && <h2>{f.heroH2}</h2>}
